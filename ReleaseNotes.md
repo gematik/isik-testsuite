@@ -2,6 +2,15 @@
 
 # Release Notes
 
+## Release 3.1.1
+
+### fixed
+
+- Corrected the Vitalparameter GCS verbal response to LOINC answer `LA6561-0` (`Oriented`), consistent with the total score of 15 (https://github.com/gematik/isik-testsuite/pull/36)
+- Corrected MedicationStatement rate preconditions and examples to use 375 mL at 125 mL/h for three daily
+  administrations, and changed rate scenario sites to the SNOMED CT cephalic vein (https://github.com/gematik/isik-testsuite/pull/41)
+- Corrected the MedicationAdministration rate ratio fixture to use SNOMED CT route `47625008` (`Intravenous route`) (https://github.com/gematik/isik-testsuite/pull/41)
+
 ## Release 3.1.0
 
 ### added
