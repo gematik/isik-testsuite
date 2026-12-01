@@ -2,12 +2,19 @@
 
 # Release Notes
 
+## Release 3.2.1
+
+### fixed
+
+- Migrated empty-request header tables to Tiger 5.0.0's two-row format in Connect scope and optional Basis Binary
+  scenarios, preserving the intended authorization headers
+
 ## Release 3.2.0
 
 ### changed
 
 - Updated Tiger Framework to 5.0.0
-
+- 
 ### fixed
 
 - Corrected the ICU VitalSignMinimal ideal body weight observation timestamp to `2026-03-12T08:25:00+01:00`, consistent with the surrounding observations (https://github.com/gematik/isik-testsuite/issues/43)

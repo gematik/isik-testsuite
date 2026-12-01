@@ -21,23 +21,23 @@ Feature: Test the Access to all Resources granted to a user with the User Scope 
 
   Scenario: Access a specific Patient Resource by ID with the user/*.rs scope
     When TGR send empty GET request to "http://fhirserver/Patient/${connect.read-wildcard-patient-in-user-context-id}" with headers:
-      | Accept        | application/fhir+json                                                 |
-      | Authorization | Bearer ${connect.read-patient-wildcard-scope-in-user-context-allowed} |
+      | Accept                | Authorization                                                            |
+      | application/fhir+json | Bearer ${connect.read-patient-wildcard-scope-in-user-context-allowed}    |
     Then TGR find the last request
     Then TGR current response with attribute "$.responseCode" matches "200"
 
   Scenario: Search for Patients with the user/*.rs scope
     When TGR send empty GET request to "http://fhirserver/Patient?_count=10" with headers:
-      | Accept        | application/fhir+json                                                 |
-      | Authorization | Bearer ${connect.read-patient-wildcard-scope-in-user-context-allowed} |
+      | Accept                | Authorization                                                            |
+      | application/fhir+json | Bearer ${connect.read-patient-wildcard-scope-in-user-context-allowed}    |
     Then TGR find the last request
     Then TGR current response with attribute "$.responseCode" matches "200"
     Then FHIR current response body evaluates the FHIRPath "Bundle.entry.where(resource is Patient).count() <= 10" with error message "Expected at most 10 Patient resources in the bundle"
 
   Scenario: Access to Encounter resources is allowed
     When TGR send empty GET request to "http://fhirserver/Encounter?_count=10" with headers:
-      | Accept        | application/fhir+json                                                 |
-      | Authorization | Bearer ${connect.read-patient-wildcard-scope-in-user-context-allowed} |
+      | Accept                | Authorization                                                            |
+      | application/fhir+json | Bearer ${connect.read-patient-wildcard-scope-in-user-context-allowed}    |
     Then TGR find the last request
     Then TGR current response with attribute "$.responseCode" matches "200"
     Then FHIR current response body evaluates the FHIRPath "Bundle.entry.where(resource is Encounter).count() <= 10" with error message "Expected at most 10 Encounter resources in the bundle"

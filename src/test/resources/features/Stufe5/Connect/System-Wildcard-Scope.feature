@@ -20,16 +20,16 @@ Feature: Test the Access to all Resources with the System Scope (@System-Wildcar
 
   Scenario: Search for Patients with the system/*.rs scope
     When TGR send empty GET request to "http://fhirserver/Patient?_count=10" with headers:
-      | Accept        | application/fhir+json                        |
-      | Authorization | Bearer ${connect.read-wildcard-scope-in-system-context-allowed} |
+      | Accept                | Authorization                                                      |
+      | application/fhir+json | Bearer ${connect.read-wildcard-scope-in-system-context-allowed}    |
     Then TGR find the last request
     Then TGR current response with attribute "$.responseCode" matches "200"
     Then FHIR current response body evaluates the FHIRPath "Bundle.entry.where(resource is Patient).count() <= 10" with error message "Expected at most 10 Patient resources in the bundle"
 
   Scenario: Search for Encounter with the system/*.rs scope
     When TGR send empty GET request to "http://fhirserver/Encounter?_count=10" with headers:
-      | Accept        | application/fhir+json                        |
-      | Authorization | Bearer ${connect.read-wildcard-scope-in-system-context-allowed} |
+      | Accept                | Authorization                                                      |
+      | application/fhir+json | Bearer ${connect.read-wildcard-scope-in-system-context-allowed}    |
     Then TGR find the last request
     Then TGR current response with attribute "$.responseCode" matches "200"
     Then FHIR current response body evaluates the FHIRPath "Bundle.entry.where(resource is Encounter).count() <= 10" with error message "Expected at most 10 Encounter resources in the bundle"
