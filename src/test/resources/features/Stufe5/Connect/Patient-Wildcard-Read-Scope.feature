@@ -22,8 +22,8 @@ Feature: Test the Access to Patient-related Resources with the Patient Scope (@P
 
   Scenario: Search for Patients with the patient/*.rs scope returns only one Patient
     When TGR send empty GET request to "http://fhirserver/Patient" with headers:
-      | Accept        | application/fhir+json                        |
-      | Authorization | Bearer ${connect.read-patient-wildcard-scope-allowed} |
+      | Accept                | Authorization                                          |
+      | application/fhir+json | Bearer ${connect.read-patient-wildcard-scope-allowed}  |
     Then TGR find the last request
     Then TGR current response with attribute "$.responseCode" matches "200"
     Then FHIR current response body evaluates the FHIRPath "Bundle.entry.where(resource is Patient).count() = 1" with error message "Expected only a single Patient resource in the bundle"
@@ -34,15 +34,15 @@ Feature: Test the Access to Patient-related Resources with the Patient Scope (@P
     # The scope permits Condition searches, but results must stay within the patient context.
     # SMART permits filtered search results or refusal based on underlying permissions.
     When TGR send empty GET request to "http://fhirserver/Condition?subject=Patient/${connect.read-wildcard-patient-not-in-context-id}" with headers:
-      | Accept        | application/fhir+json                        |
-      | Authorization | Bearer ${connect.read-patient-wildcard-scope-allowed} |
+      | Accept                | Authorization                                          |
+      | application/fhir+json | Bearer ${connect.read-patient-wildcard-scope-allowed}  |
     Then TGR find the last request
     Then FHIR search response is forbidden or contains no resources
 
   Scenario: Access to Encounter resources related to a Patient is allowed
     When TGR send empty GET request to "http://fhirserver/Encounter?_count=10" with headers:
-      | Accept        | application/fhir+json                        |
-      | Authorization | Bearer ${connect.read-patient-wildcard-scope-allowed} |
+      | Accept                | Authorization                                          |
+      | application/fhir+json | Bearer ${connect.read-patient-wildcard-scope-allowed}  |
     Then TGR find the last request
     Then TGR current response with attribute "$.responseCode" matches "200"
     And FHIR current response body evaluates the FHIRPath 'entry.resource.count() > 0' with error message 'No search results were found'

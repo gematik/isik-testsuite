@@ -35,7 +35,8 @@ Feature: Read Information from a resource of type Binary (@Binary-Read)
   @Optional
   Scenario: Optional Read and Validate Binary data in native format by its ID
     When TGR send empty GET request to "http://fhirserver/Binary/${basis.binary-read-id}" with headers:
-      | Accept | text/plain |
+      | Accept    |
+      | text/plain |
     And TGR find the last request
     Then TGR current response with attribute "$.responseCode" matches "200"
     And TGR current response with attribute "$.header.[~'content-type']" matches "text/plain"

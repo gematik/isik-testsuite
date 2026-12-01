@@ -22,15 +22,15 @@ Feature: Test the Access to a Patient Resource with the Patient Scope (@Patient-
 
   Scenario: Access a specific Patient Resource by ID with the patient/Patient.rs scope
     When TGR send empty GET request to "http://fhirserver/Patient/${connect.read-patient-in-context-id}" with headers:
-      | Accept        | application/fhir+json                        |
-      | Authorization | Bearer ${connect.read-patient-scope-allowed} |
+      | Accept                | Authorization                                  |
+      | application/fhir+json | Bearer ${connect.read-patient-scope-allowed}   |
     Then TGR find the last request
     Then TGR current response with attribute "$.responseCode" matches "200"
 
   Scenario: Search for Patients with the patient/Patient.rs scope returns only one Patient
     When TGR send empty GET request to "http://fhirserver/Patient" with headers:
-      | Accept        | application/fhir+json                        |
-      | Authorization | Bearer ${connect.read-patient-scope-allowed} |
+      | Accept                | Authorization                                  |
+      | application/fhir+json | Bearer ${connect.read-patient-scope-allowed}   |
     Then TGR find the last request
     Then TGR current response with attribute "$.responseCode" matches "200"
     Then FHIR current response body evaluates the FHIRPath "Bundle.entry.where(resource is Patient).count() = 1" with error message "Expected only a single Patient resource in the bundle"
@@ -41,14 +41,14 @@ Feature: Test the Access to a Patient Resource with the Patient Scope (@Patient-
     # patient/Patient.rs grants no Condition access, regardless of patient context.
     # Accept refusal or an empty search result; neither may expose Condition resources.
     When TGR send empty GET request to "http://fhirserver/Condition?subject=Patient/${connect.read-patient-not-in-context-id}" with headers:
-      | Accept        | application/fhir+json                        |
-      | Authorization | Bearer ${connect.read-patient-scope-allowed} |
+      | Accept                | Authorization                                  |
+      | application/fhir+json | Bearer ${connect.read-patient-scope-allowed}   |
     Then TGR find the last request
     Then FHIR search response is forbidden or contains no resources
 
   Scenario: Access to Encounter resources is forbidden
     When TGR send empty GET request to "http://fhirserver/Encounter?_count=10" with headers:
-      | Accept        | application/fhir+json                        |
-      | Authorization | Bearer ${connect.read-patient-scope-allowed} |
+      | Accept                | Authorization                                  |
+      | application/fhir+json | Bearer ${connect.read-patient-scope-allowed}   |
     Then TGR find the last request
     Then TGR current response with attribute "$.responseCode" matches "40\d"
