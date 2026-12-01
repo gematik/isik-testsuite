@@ -42,7 +42,7 @@ Feature: Read information from an Observation for ideal body weight (@Observatio
       * Encounter: store the ID in 'observation-encounter-id'
       * Performer: store the ID in 'observation-practitioner-id'
       * Device: store the ID in 'observation-device-id'
-      * Effective date/time: 2024-03-12T08:25:00+01:00
+      * Effective date/time: 2026-03-12T08:25:00+01:00
       * Value: 72 kg
     """
 
@@ -63,6 +63,6 @@ Feature: Read information from an Observation for ideal body weight (@Observatio
     And element "encounter" references resource with ID "Encounter/${icuminimal.observation-encounter-id}" with error message "The referenced encounter does not match the expected value"
     And element "performer" references resource with ID "Practitioner/${icuminimal.observation-practitioner-id}" with error message "The referenced performer does not match the expected value"
     And element "device" references resource with ID "Device/${icuminimal.observation-device-id}" with error message "The referenced device does not match the expected value"
-    And FHIR current response body evaluates the FHIRPath "effective.toString().contains('2024-03-12T08:25:00+01:00')" with error message 'The effective date does not match the expected value'
+    And FHIR current response body evaluates the FHIRPath "effective.toString().contains('2026-03-12T08:25:00+01:00')" with error message 'The effective date does not match the expected value'
     And FHIR current response body evaluates the FHIRPath "value.where(value ~ 72 and unit = 'kilogram' and system = 'http://unitsofmeasure.org' and code = 'kg').exists()" with error message 'The ideal body weight value does not match the expected value'
     And FHIR current response body evaluates the FHIRPath "interpretation.coding.where(code = 'N' and system = 'http://terminology.hl7.org/CodeSystem/v3-ObservationInterpretation' and display = 'Normal').exists()" with error message 'The interpretation does not match the expected value'
