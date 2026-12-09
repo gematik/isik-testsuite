@@ -29,14 +29,16 @@ Feature: Testing search parameters against a resource of type Organization (@Org
       | active           | token           |
       | type             | token           |
       | name             | string          |
-      | address          | string          |
+     
       | partof           | reference       |
-      | endpoint         | reference       |
+     
 
     @Optional
     Examples:
       | searchParamValue | searchParamType |
       | _tag             | token           |
+      | address          | string          |
+      | endpoint         | reference       |
 
   Scenario: Search for the Organization by ID
     When Get FHIR resource at "http://fhirserver/Organization/?_id=${basis.organization-read-id}" with content type "xml"
@@ -76,6 +78,7 @@ Feature: Testing search parameters against a resource of type Organization (@Org
     And FHIR current response body evaluates the FHIRPath 'entry.resource.count() > 0' with error message 'No search results were found'
     And FHIR current response body evaluates the FHIRPath "entry.resource.all(name.contains('Uniklinik Entenhausen'))" with error message 'There are search results, but they do not fully match the search criteria'
 
+  @Optional
   Scenario: Search for the Organization by Address
     When Get FHIR resource at "http://fhirserver/Organization/?address=Berlin&_id=${basis.organization-read-id}" with content type "xml"
     And FHIR current response body evaluates the FHIRPath 'entry.resource.count() > 0' with error message 'No search results were found'

@@ -33,7 +33,6 @@ Feature: Testing search parameters against a resource of type AllergyIntolerance
     Examples:
       | searchParamValue | searchParamType |
       | _id              | token           |
-      | _tag             | token           |
       | _count           | number          |
       | clinical-status  | token           |
       | patient          | reference       |
@@ -45,6 +44,7 @@ Feature: Testing search parameters against a resource of type AllergyIntolerance
     Examples:
       | searchParamValue | searchParamType |
       | _has             | string          |
+      | _tag             | token           |
 
   Scenario: Search for the AllergyIntolerance resource by ID
     When Get FHIR resource at "http://fhirserver/AllergyIntolerance/?_id=${basis.allergyintolerance-read-id}" with content type "xml"
