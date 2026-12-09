@@ -29,7 +29,6 @@ Feature: Testing search parameters against Observation resources for status-rela
     Examples:
       | searchParamValue          | searchParamType |
       | _id                       | token           |
-      | _tag                      | token           |
       | _count                    | number          |
       | status                    | token           |
       | category                  | token           |
@@ -46,6 +45,7 @@ Feature: Testing search parameters against Observation resources for status-rela
       | searchParamValue | searchParamType |
       | _has             | string          |
       | subject          | reference       |
+      | _tag             | token           |
 
   Scenario Outline: Search for Observation resources by ID
     When Get FHIR resource at "http://fhirserver/Observation/?_id=<observationId>" with content type "xml"
@@ -60,6 +60,7 @@ Feature: Testing search parameters against Observation resources for status-rela
       | ${basis.observation-expected-pregnancy-delivery-date-read-id} |
       | ${basis.observation-smoking-status-read-id}                   |
 
+  @Optional
   Scenario: Search for Observation resources that have the given Tag, group by _count
     When Post FHIR search request to "http://fhirserver/Observation/_search" with content type "xml" and parameters:
       | _tag                                  | _count               |

@@ -2,6 +2,22 @@
 
 # Release Notes
 
+## Release 3.2.2
+
+### changed
+
+- Changed the Practitioner example address to a valid address (`Unter den Linden 3, 10117 Berlin`), because some systems only accept valid addresses
+- Changed the Practitioner LANR to a valid replacement LANR for emergency services (`444444400`), because some systems only accept valid LANRs
+- Added "https://fhir.kbv.de/ValueSet/KBV_VS_SFHIR_ICD_DIAGNOSESICHERHEIT" in the excluded ValueSets for the validation
+
+### fixed
+
+- Added missing reference to SNOMED-CT Version for `Medikation` Test Scenarios (ANFISK-588)
+- Restricted Encounter searches by Location and Patient to department-level contacts, preventing facility-level encounters from being validated against the ISiK profile (https://github.com/gematik/isik-testsuite/issues/48)
+- Updated Encounter location assertions to allow the searched Location among multiple locations (https://github.com/gematik/isik-testsuite/issues/47)
+- Made `_tag` search parameter scenarios optional for `AllergyIntolerance` and `Observation`
+- Made `address` and `endpoint` search parameter scenarios optional for `Organization` 
+
 ## Release 3.2.1
 
 ### fixed

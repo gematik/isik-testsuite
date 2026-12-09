@@ -31,7 +31,7 @@ Feature: Testing search parameters against a resource of type Encounter, accordi
   Scenario: Search for the encounter by Location
     When Get FHIR resource at "http://fhirserver/Encounter/?location=Location/${medikation.medication-encounter-location}" with content type "xml"
     And FHIR current response body evaluates the FHIRPath 'entry.resource.count() > 0' with error message 'No search results were found'
-    And FHIR current response body evaluates the FHIRPath 'entry.resource.all(location.location.reference.replaceMatches("/_history/.+","").matches("\\b${medikation.medication-encounter-location}$"))' with error message 'There are search results, but they do not fully match the search criteria'
+    And FHIR current response body evaluates the FHIRPath 'entry.resource.all(location.location.reference.where($this.replaceMatches("/_history/.+","").matches("\\b${medikation.medication-encounter-location}$")).exists())' with error message 'There are search results, but they do not fully match the search criteria'
     And FHIR current response body is a valid CORE resource and conforms to profile "https://hl7.org/fhir/StructureDefinition/Bundle"
     And Check if current response of resource "Encounter" is valid isik5 resource and conforms to profile "https://gematik.de/fhir/isik/StructureDefinition/ISiKKontaktGesundheitseinrichtung"
 

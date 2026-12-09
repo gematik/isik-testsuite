@@ -18,7 +18,7 @@
         {
           "code": "738956005",
           "system": "http://snomed.info/sct",
-          "version": "http://snomed.info/sct/11000274103/version/20251115",
+          "version": "http://snomed.info/sct/11000274103/version/${medikation.snomed-ct-version}",
           "display": "Oral"
         }
       ]
@@ -28,7 +28,7 @@
         {
           "code": "26643006",
           "system": "http://snomed.info/sct",
-          "version": "http://snomed.info/sct/11000274103/version/20251115",
+          "version": "http://snomed.info/sct/11000274103/version/${medikation.snomed-ct-version}",
           "display": "Oral route"
         }
       ]

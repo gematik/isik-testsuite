@@ -48,10 +48,10 @@ Feature: Testing search parameters against a resource of type Practitioner (@Pra
     And FHIR current response body evaluates the FHIRPath 'total > 0 and entry.resource.count() > 0' with error message 'No search results were found'
 
   Scenario: Search for Practitioner resource by Identifier LANR
-    When Get FHIR resource at "http://fhirserver/Practitioner/?identifier=https://fhir.kbv.de/NamingSystem/KBV_NS_Base_ANR%7C123456789" with content type "json"
+    When Get FHIR resource at "http://fhirserver/Practitioner/?identifier=https://fhir.kbv.de/NamingSystem/KBV_NS_Base_ANR%7C444444400" with content type "json"
     And FHIR current response body evaluates the FHIRPath 'entry.resource.count() > 0' with error message 'No search results were found'
     And response bundle contains resource with ID "${basis.practitioner-read-id}" with error message "The requested Practitioner resource ${basis.practitioner-read-id} is not contained in the response bundle"
-    And FHIR current response body evaluates the FHIRPath "entry.resource.all(identifier.where(system='https://fhir.kbv.de/NamingSystem/KBV_NS_Base_ANR' and value='123456789').exists())" with error message 'There are search results, but they do not fully match the search criteria'
+    And FHIR current response body evaluates the FHIRPath "entry.resource.all(identifier.where(system='https://fhir.kbv.de/NamingSystem/KBV_NS_Base_ANR' and value='444444400').exists())" with error message 'There are search results, but they do not fully match the search criteria'
 
   Scenario: Search for Practitioner resource by Identifier Telematik-ID
     When Get FHIR resource at "http://fhirserver/Practitioner/?identifier=https%3A%2F%2Fgematik.de%2Ffhir%2Fsid%2Ftelematik-id%7C123456789" with content type "json"
@@ -92,12 +92,12 @@ Feature: Testing search parameters against a resource of type Practitioner (@Pra
     And FHIR current response body evaluates the FHIRPath "entry.resource.all(name.family contains 'Musterarzt')" with error message 'There are search results, but they do not fully match the search criteria'
 
   @Optional
-  Scenario: Optional Search for Practitioners that have the Address that contains "Musterweg", group by _count
+  Scenario: Optional Search for Practitioners that have the Address that contains "Unter den Linden", group by _count
     When Post FHIR search request to "http://fhirserver/Practitioner/_search" with content type "xml" and parameters:
       | address:contains | _count               |
-      | Musterweg        | ${basis.search-count} |
+      | Unter den Linden | ${basis.search-count} |
     And FHIR current response body evaluates the FHIRPath 'entry.resource.count() > 0 and entry.resource.count() <= ${basis.search-count}' with error message 'Invalid search results were found'
-    And FHIR current response body evaluates the FHIRPath "entry.resource.all(address.where(line.contains('Musterweg')).count()=1)" with error message 'There are search results, but they do not fully match the search criteria'
+    And FHIR current response body evaluates the FHIRPath "entry.resource.all(address.where(line.contains('Unter den Linden')).count()=1)" with error message 'There are search results, but they do not fully match the search criteria'
 
   @Optional
   Scenario: Optional Search for Practitioners that have the Gender "male", group by _count
