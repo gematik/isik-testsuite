@@ -71,7 +71,7 @@ Feature: Testing search parameters against a resource of type Medication List (@
   Scenario: Search for the List that belong to a Patient, by Date
     Then Get FHIR resource at "http://fhirserver/List/?date=gt2026-01-01&patient=Patient/${medikation.medication-patient-id}" with content type "xml"
     And FHIR current response body evaluates the FHIRPath 'entry.resource.count() > 0' with error message 'No search results were found'
-    And response bundle contains resource with ID "${medikation.list-read-id}" with error message "The requested List ${medikation.list-read-id} is not contained in the response bundle"
+    And FHIR current response body evaluates the FHIRPath "entry.resource.all(date > @2026-01-01 and subject.reference.replaceMatches('/_history/.+','').matches('Patient/${medikation.medication-patient-id}$'))" with error message 'There are search results, but they do not fully match the search criteria'
 
   Scenario: Search for the List that belong to a Patient, by Encounter Reference
     Then Get FHIR resource at "http://fhirserver/List/?encounter=Encounter/${medikation.medication-encounter-id}&patient=Patient/${medikation.medication-patient-id}" with content type "xml"

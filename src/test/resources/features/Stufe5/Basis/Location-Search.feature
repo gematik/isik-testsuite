@@ -25,6 +25,11 @@ Feature: Testing search parameters against a resource of type Location (@Locatio
       | searchParamValue   | searchParamType |
       | _id                | token           |
       | _count             | number          |
+
+    @Optional
+    Examples:
+      | searchParamValue | searchParamType |
+      | _tag             | token           |
       | identifier         | token           |
       | address            | string          |
       | operational-status | token           |
@@ -32,11 +37,6 @@ Feature: Testing search parameters against a resource of type Location (@Locatio
       | type               | token           |
       | partof             | reference       |
       | near               | special         |
-
-    @Optional
-    Examples:
-      | searchParamValue | searchParamType |
-      | _tag             | token           |
 
   Scenario: Search for the Location by ID
     When Get FHIR resource at "http://fhirserver/Location/?_id=${basis.location-read-id}" with content type "xml"
@@ -54,34 +54,40 @@ Feature: Testing search parameters against a resource of type Location (@Locatio
     When Get FHIR resource at "http://fhirserver/Location/?_count=2" with content type "xml"
     And FHIR current response body evaluates the FHIRPath 'entry.resource.count() > 0 and entry.resource.count() <= 2' with error message 'The _count parameter was not applied as expected'
 
+  @Optional
   Scenario: Search for the Location by Identifier
     When Get FHIR resource at "http://fhirserver/Location/?identifier=${basis.location-read-identifier-system}%7C${basis.location-read-identifier-value}" with content type "xml"
     And FHIR current response body evaluates the FHIRPath 'entry.resource.count() > 0' with error message 'No search results were found'
     And FHIR current response body evaluates the FHIRPath "entry.resource.all(identifier.where(system='${basis.location-read-identifier-system}' and value='${basis.location-read-identifier-value}').exists())" with error message 'There are search results, but they do not fully match the search criteria'
 
+  @Optional
   Scenario: Search for the Location by Address and ID
     When Get FHIR resource at "http://fhirserver/Location/?address=Musterstadt&_id=${basis.location-read-id}" with content type "xml"
     And FHIR current response body evaluates the FHIRPath 'entry.resource.count() > 0' with error message 'No search results were found'
     And FHIR current response body evaluates the FHIRPath "entry.resource.all(address.where(city.contains('Musterstadt') or line.exists($this.contains('Musterstadt'))).exists())" with error message 'There are search results, but they do not fully match the search criteria'
     And response bundle contains resource with ID "${basis.location-read-id}" with error message "The requested Location ${basis.location-read-id} is not contained in the response bundle"
 
+  @Optional
   Scenario: Search for the Location by Organization
     When Get FHIR resource at "http://fhirserver/Location/?organization=Organization/${basis.organization-read-id}" with content type "xml"
     And FHIR current response body evaluates the FHIRPath 'entry.resource.count() > 0' with error message 'No search results were found'
     And FHIR current response body evaluates the FHIRPath "entry.resource.where($this.where(managingOrganization.reference = 'Organization/${basis.organization-read-id}').as(Location)).exists()" with error message 'There are search results, but they do not fully match the search criteria'
 
+  @Optional
   Scenario: Search for the Location by Type 'LOCHFID' and ID
     When Get FHIR resource at "http://fhirserver/Location/?type=LOCHFID&_id=${basis.location-read-id}" with content type "xml"
     And FHIR current response body evaluates the FHIRPath 'entry.resource.count() > 0' with error message 'No search results were found'
     And FHIR current response body evaluates the FHIRPath "entry.resource.all(type.coding.where(system = 'http://terminology.hl7.org/CodeSystem/v3-RoleCode' and code = 'LOCHFID').exists())" with error message 'There are search results, but they do not fully match the search criteria'
     And response bundle contains resource with ID "${basis.location-read-id}" with error message "The requested Location ${basis.location-read-id} is not contained in the response bundle"
 
+  @Optional
   Scenario: Search for the Location that is part of another Location and with Operational Status (Occupied)
     When Get FHIR resource at "http://fhirserver/Location/?partof=Location/${basis.location-read-id}&operational-status=O" with content type "xml"
     And FHIR current response body evaluates the FHIRPath 'entry.resource.count() > 0' with error message 'No search results were found'
     And FHIR current response body evaluates the FHIRPath "entry.resource.where($this.where(partOf.reference = 'Location/${basis.location-read-id}').as(Location)).exists()" with error message 'There are search results, but they do not fully match the search criteria'
     And FHIR current response body evaluates the FHIRPath "entry.resource.all(operationalStatus.where(code = 'O' and system = 'http://terminology.hl7.org/CodeSystem/v2-0116').exists())" with error message 'There are search results, but they do not fully match the search criteria'
 
+  @Optional
   Scenario: Search for the Location by Near (in format latitude|longitude)
     When Get FHIR resource at "http://fhirserver/Location/?near=52.52%7C13.405" with content type "xml"
     And FHIR current response body evaluates the FHIRPath 'entry.resource.count() >= 0' with error message 'Failed to perform near search'

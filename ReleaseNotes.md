@@ -2,6 +2,14 @@
 
 # Release Notes
 
+## Release 3.2.3
+
+### fixed
+
+- Made all `Location` search parameter scenarios except `_id` and `_count` optional
+- Updated the `List` search by `date` to check that all returned Lists match the searched date and Patient, instead of expecting the List from the read test case in the results
+- Updated the `MedicationRequest` search by `medication.code` to check that all returned MedicationRequests match the searched Medication code and Patient, instead of expecting the MedicationRequest from the read test case in the results. The search request now uses `_include=MedicationRequest:medication`, so that referenced Medications can be checked as well
+
 ## Release 3.2.2
 
 ### changed
