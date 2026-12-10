@@ -103,9 +103,9 @@ Feature: Testing search parameters against a resource of type MedicationRequest 
     And element "medication" in all bundle resources references resource with ID "Medication/${medikation.medicationrequest-medication-id}"
 
   Scenario: Search for the MedicationRequest that belong to a Patient, by Medication Code
-    Then Get FHIR resource at "http://fhirserver/MedicationRequest/?medication.code=V03AB23&patient=Patient/${medikation.medication-patient-id}" with content type "xml"
-    And FHIR current response body evaluates the FHIRPath 'entry.resource.count() > 0' with error message 'No search results were found'
-    And response bundle contains resource with ID "${medikation.medicationrequest-read-id}" with error message "The MedicationRequest with ID ${medikation.medicationrequest-read-id} is not contained in the response bundle"
+    Then Get FHIR resource at "http://fhirserver/MedicationRequest/?medication.code=V03AB23&patient=Patient/${medikation.medication-patient-id}&_include=MedicationRequest:medication" with content type "xml"
+    And FHIR current response body evaluates the FHIRPath 'entry.resource.ofType(MedicationRequest).count() > 0' with error message 'No search results were found'
+    And FHIR current response body evaluates the FHIRPath "entry.resource.ofType(MedicationRequest).all(subject.reference.replaceMatches('/_history/.+','').matches('Patient/${medikation.medication-patient-id}$') and (medication.ofType(CodeableConcept).coding.where(system = 'http://fhir.de/CodeSystem/bfarm/atc' and code = 'V03AB23').exists() or (%resource.entry.resource.ofType(Medication).where(code.coding.where(system = 'http://fhir.de/CodeSystem/bfarm/atc' and code = 'V03AB23').exists()).id.replaceMatches('/_history/.+','').replaceMatches('^.*/','') contains medication.ofType(Reference).reference.replaceMatches('/_history/.+','').replaceMatches('^.*/',''))))" with error message 'There are search results, but they do not fully match the search criteria'
 
   Scenario: Search for the MedicationRequest that belong to a Patient, by Requester Reference
     Then Get FHIR resource at "http://fhirserver/MedicationRequest/?requester=Practitioner/${medikation.medication-practitioner-id}&patient=Patient/${medikation.medication-patient-id}" with content type "xml"
