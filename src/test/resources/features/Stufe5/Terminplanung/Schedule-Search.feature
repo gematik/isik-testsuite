@@ -29,7 +29,10 @@ Feature: Testing search parameters against the Schedule resource (@Schedule-Sear
       | specialty        | token           |
       | actor            | reference       |
 
-    @Optional
+  @Optional
+  Scenario Outline: Optional Validation of the search parameter definitions in the CapabilityStatement
+    And CapabilityStatement contains definition of search parameter "<searchParamValue>" of type "<searchParamType>" for resource "Schedule"
+
     Examples:
       | searchParamValue | searchParamType |
       | _tag             | token           |

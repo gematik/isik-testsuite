@@ -2,6 +2,13 @@
 
 # Release Notes
 
+## Release 3.2.4
+
+### fixed
+
+- Corrected the execution of Report Sanitizer (https://github.com/gematik/isik-testsuite/issues/55)
+- Split optional search-parameter examples into separately tagged Scenario Outlines so mandatory-only reports can be validated (https://github.com/gematik/isik-testsuite/issues/56)
+
 ## Release 3.2.3
 
 ### fixed

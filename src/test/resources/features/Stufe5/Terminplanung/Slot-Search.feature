@@ -29,7 +29,10 @@ Feature: Testing search parameters against the Slot resource (@Slot-Search)
       | status           | token           |
       | start            | date            |
 
-    @Optional
+  @Optional
+  Scenario Outline: Optional Validation of the search parameter definitions in the CapabilityStatement
+    And CapabilityStatement contains definition of search parameter "<searchParamValue>" of type "<searchParamType>" for resource "Slot"
+
     Examples:
       | searchParamValue | searchParamType |
       | _tag             | token           |

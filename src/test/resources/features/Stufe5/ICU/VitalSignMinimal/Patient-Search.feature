@@ -33,7 +33,10 @@ Feature: Testing search parameters against a resource of type Patient, according
       | birthdate        | date            |
       | gender           | token           |
 
-    @Optional
+  @Optional
+  Scenario Outline: Optional Validation of the search parameter definitions in the CapabilityStatement
+    And CapabilityStatement contains definition of search parameter "<searchParamValue>" of type "<searchParamType>" for resource "Patient"
+
     Examples:
       | searchParamValue | searchParamType |
       | _has             | string          |

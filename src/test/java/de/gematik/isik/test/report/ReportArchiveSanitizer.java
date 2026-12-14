@@ -60,7 +60,7 @@ public final class ReportArchiveSanitizer {
       Pattern.compile(
           "(?i)(\\b(?:authorization|proxy-authorization|www-authenticate|proxy-authenticate"
               + "|x-api-key|x-auth-token|cookie|set-cookie)\\b\\s*[:=]\\s*)"
-              + "(\"(?:\\\\.|[^\"\\\\])*\"|'(?:\\\\.|[^'\\\\])*'|[^\\r\\n,;}\\]<>\"']+)");
+              + "(\"(?:\\\\.|[^\"\\\\])*\"|'(?:\\\\.|[^'\\\\])*'|[^\\r\\n,;}\\]<>\"'\\\\]+)");
   private static final Pattern INLINE_CREDENTIAL =
       Pattern.compile(
           "(?i)(\\b(?:api[_-]?key|access[_-]?token|refresh[_-]?token|id[_-]?token|auth[_-]?token"
@@ -70,6 +70,8 @@ public final class ReportArchiveSanitizer {
               + "(\"(?:\\\\.|[^\"\\\\])*\"|'(?:\\\\.|[^'\\\\])*'|[^\\s,;&}\\]<>\"']+)");
   private static final Pattern AUTH_SCHEME_TOKEN =
       Pattern.compile("(?i)\\b(Bearer|Basic)\\s+[A-Za-z0-9._~+/-]+=*");
+  private static final Pattern JSON_STEP_TEXT =
+      Pattern.compile("(?i)\"(?:name|keyword)\"\\s*:\\s*\"(?:\\\\.|[^\"\\\\])*\"");
   private static final Set<String> TEXT_EXTENSIONS =
       Set.of(
           ".css",
@@ -135,7 +137,24 @@ public final class ReportArchiveSanitizer {
     sanitized = replace(XML_SENSITIVE_ELEMENT, sanitized, "$1[REDACTED]$3");
     sanitized = replace(HEADER_VALUE, sanitized, "$1[REDACTED]");
     sanitized = replace(INLINE_CREDENTIAL, sanitized, "$1[REDACTED]");
-    return replace(AUTH_SCHEME_TOKEN, sanitized, "$1 [REDACTED]");
+    return redactAuthSchemeTokensOutsideStepText(sanitized);
+  }
+
+  private static String redactAuthSchemeTokensOutsideStepText(String content) {
+    var stepText = JSON_STEP_TEXT.matcher(content);
+    var sanitized = new StringBuilder(content.length());
+    int previousEnd = 0;
+    while (stepText.find()) {
+      sanitized.append(
+          replace(
+              AUTH_SCHEME_TOKEN,
+              content.substring(previousEnd, stepText.start()),
+              "$1 [REDACTED]"));
+      sanitized.append(stepText.group());
+      previousEnd = stepText.end();
+    }
+    sanitized.append(replace(AUTH_SCHEME_TOKEN, content.substring(previousEnd), "$1 [REDACTED]"));
+    return sanitized.toString();
   }
 
   private static String replace(Pattern pattern, String content, String replacement) {

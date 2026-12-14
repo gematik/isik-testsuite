@@ -30,7 +30,10 @@ Feature: Testing search parameters against a resource of type "statutory" Covera
       | beneficiary      | reference       |
       | payor            | reference       |
 
-    @Optional
+  @Optional
+  Scenario Outline: Optional Validation of the search parameter definitions in the CapabilityStatement
+    And CapabilityStatement contains definition of search parameter "<searchParamValue>" of type "<searchParamType>" for resource "Coverage"
+
     Examples:
       | searchParamValue | searchParamType |
       | _tag             | token           |

@@ -29,7 +29,10 @@ Feature: Testing search parameters against a resource of type Practitioner, acco
       | given            | string          |
       | family           | string          |
 
-    @Optional
+  @Optional
+  Scenario Outline: Optional Validation of the search parameter definitions in the CapabilityStatement
+    And CapabilityStatement contains definition of search parameter "<searchParamValue>" of type "<searchParamType>" for resource "Practitioner"
+
     Examples:
       | searchParamValue | searchParamType |
       | _tag             | token           |

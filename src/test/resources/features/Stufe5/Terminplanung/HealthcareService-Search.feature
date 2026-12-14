@@ -30,7 +30,10 @@ Feature: Testing search parameters against the HealthcareService resource (@Heal
       | specialty        | token           |
       | name             | string          |
 
-    @Optional
+  @Optional
+  Scenario Outline: Optional Validation of the search parameter definitions in the CapabilityStatement
+    And CapabilityStatement contains definition of search parameter "<searchParamValue>" of type "<searchParamType>" for resource "HealthcareService"
+
     Examples:
       | searchParamValue | searchParamType |
       | _tag             | token           |
