@@ -30,7 +30,10 @@ Feature: Testing search parameters against a resource of type Account (@Account-
       | type             | token           |
       | patient          | reference       |
 
-    @Optional
+  @Optional
+  Scenario Outline: Optional Validation of the search parameter definitions in the CapabilityStatement
+    And CapabilityStatement contains definition of search parameter "<searchParamValue>" of type "<searchParamType>" for resource "Account"
+
     Examples:
       | searchParamValue | searchParamType |
       | _tag             | token           |

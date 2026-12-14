@@ -3,6 +3,7 @@
 /tiger-integration-isik.iml
 .vscode/
 sbom*.json
+/.DS_Store
 .jenkins
 tiger-ci.yaml
 tiger-ci-stufe3.yaml

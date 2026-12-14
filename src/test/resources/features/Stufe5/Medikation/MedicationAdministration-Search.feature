@@ -33,7 +33,10 @@ Feature: Testing search parameters against a resource of type MedicationAdminist
       | performer        | reference       |
       | status           | token           |
 
-    @Optional
+  @Optional
+  Scenario Outline: Optional Validation of the search parameter definitions in the CapabilityStatement
+    And CapabilityStatement contains definition of search parameter "<searchParamValue>" of type "<searchParamType>" for resource "MedicationAdministration"
+
     Examples:
       | searchParamValue | searchParamType |
       | _tag             | token           |

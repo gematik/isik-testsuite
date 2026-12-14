@@ -33,7 +33,10 @@ Feature: Testing search parameters against a resource of type DocumentReference 
       | creation         | date            |
       | encounter        | reference       |
 
-    @Optional
+  @Optional
+  Scenario Outline: Optional Validation of the search parameter definitions in the CapabilityStatement
+    And CapabilityStatement contains definition of search parameter "<searchParamValue>" of type "<searchParamType>" for resource "DocumentReference"
+
     Examples:
       | searchParamValue | searchParamType |
       | _tag             | token           |

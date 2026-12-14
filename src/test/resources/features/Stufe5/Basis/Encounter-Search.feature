@@ -36,7 +36,10 @@ Feature: Testing search parameters against a resource of type encounter-read-in-
       | date-start       | date            |
       | end-date         | date            |
 
-    @Optional
+  @Optional
+  Scenario Outline: Optional Validation of the search parameter definitions in the CapabilityStatement
+    And CapabilityStatement contains definition of search parameter "<searchParamValue>" of type "<searchParamType>" for resource "Encounter"
+
     Examples:
       | searchParamValue | searchParamType |
       | _has             | string          |

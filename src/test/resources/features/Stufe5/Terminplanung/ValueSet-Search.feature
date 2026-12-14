@@ -30,7 +30,10 @@ Feature: Testing search parameters against a resource of type ValueSet (@ValueSe
       | name             | string          |
       | status           | token           |
 
-    @Optional
+  @Optional
+  Scenario Outline: Optional Validation of the search parameter definitions in the CapabilityStatement
+    And CapabilityStatement contains definition of search parameter "<searchParamValue>" of type "<searchParamType>" for resource "ValueSet"
+
     Examples:
       | searchParamValue   | searchParamType |
       | _has               | string          |

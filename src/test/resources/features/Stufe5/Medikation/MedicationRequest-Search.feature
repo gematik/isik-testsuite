@@ -35,7 +35,10 @@ Feature: Testing search parameters against a resource of type MedicationRequest 
       | requester        | reference       |
       | status           | token           |
 
-    @Optional
+  @Optional
+  Scenario Outline: Optional Validation of the search parameter definitions in the CapabilityStatement
+    And CapabilityStatement contains definition of search parameter "<searchParamValue>" of type "<searchParamType>" for resource "MedicationRequest"
+
     Examples:
       | searchParamValue | searchParamType |
       | _tag             | token           |
@@ -121,4 +124,3 @@ Feature: Testing search parameters against a resource of type MedicationRequest 
     Then Get FHIR resource at "http://fhirserver/MedicationRequest/?status=completed&patient=Patient/${medikation.medication-patient-id}" with content type "json"
     And FHIR current response body evaluates the FHIRPath 'entry.resource.count() > 0' with error message 'No search results were found'
     And FHIR current response body evaluates the FHIRPath "entry.resource.all(status = 'completed')" with error message 'There are search results, but they do not fully match the search criteria'
-    

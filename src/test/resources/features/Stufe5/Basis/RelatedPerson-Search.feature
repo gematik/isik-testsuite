@@ -27,7 +27,10 @@ Feature: Testing search parameters against a resource of type RelatedPerson (@Re
       | _count           | number          |
       | patient          | reference       |
 
-    @Optional
+  @Optional
+  Scenario Outline: Optional Validation of the search parameter definitions in the CapabilityStatement
+    And CapabilityStatement contains definition of search parameter "<searchParamValue>" of type "<searchParamType>" for resource "RelatedPerson"
+
     Examples:
       | searchParamValue   | searchParamType |
       | _tag               | token           |

@@ -264,5 +264,4 @@ See the [LICENSE](./LICENSE) for the specific language governing permissions and
 
 ## Contact
 
-Please open a GitHub issue or a ticket
-within [Anfrageportal ISiK](https://service.gematik.de/servicedesk/customer/portal/16) for any questions or feedback.
+Please open a ticket within [Anfrageportal ISiK](https://service.gematik.de/servicedesk/customer/portal/16) for any questions or feedback.

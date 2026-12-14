@@ -24,9 +24,11 @@
  */
 package de.gematik.isik.test.report;
 
+import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
+import com.fasterxml.jackson.databind.ObjectMapper;
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
@@ -36,6 +38,26 @@ import org.junit.jupiter.api.io.TempDir;
 class ReportArchiveSanitizerTest {
 
   @TempDir Path tempDirectory;
+
+  @Test
+  void preservesCurlJsonAndStepTextWhileRedactingAuthorization() throws IOException {
+    String stepName = "A valid Bearer Token for the scope test";
+    String report =
+        "{\"steps\":[{\"name\":\""
+            + stepName
+            + "\",\"keyword\":\"Given \"}],"
+            + "\"contents\":\"curl -v -H \\\"Accept: application/fhir+json\\\" "
+            + "-H \\\"Authorization: Bearer bearer-secret\\\" -X GET "
+            + "\\\"http://fhirserver/Patient\\\" \"}";
+
+    String sanitized = ReportArchiveSanitizer.redactSensitiveValues(report);
+    var parsed = new ObjectMapper().readTree(sanitized);
+
+    assertTrue(parsed.path("contents").asText().contains("-H \"Authorization: [REDACTED]\""));
+    assertEquals(stepName, parsed.path("steps").get(0).path("name").asText());
+    assertEquals("Given ", parsed.path("steps").get(0).path("keyword").asText());
+    assertFalse(sanitized.contains("bearer-secret"));
+  }
 
   @Test
   void redactsHeaderValuesAndCredentialFieldsWithoutRemovingEvidence() {

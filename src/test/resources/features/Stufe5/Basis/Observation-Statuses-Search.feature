@@ -40,7 +40,11 @@ Feature: Testing search parameters against Observation resources for status-rela
       | component-code            | token           |
       | encounter                 | reference       |
 
-    @Optional
+  @Optional
+  Scenario Outline: Optional Validation of the search parameter definitions in the CapabilityStatement
+    When Get FHIR resource at "http://fhirserver/metadata" with content type "json"
+    And CapabilityStatement contains definition of search parameter "<searchParamValue>" of type "<searchParamType>" for resource "Observation"
+
     Examples:
       | searchParamValue | searchParamType |
       | _has             | string          |

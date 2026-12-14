@@ -42,7 +42,10 @@ Feature: Testing search parameters against a resource of type Observation, accor
       | combo-code-value-quantity | composite       |
       | component-code            | token           |
 
-    @Optional
+  @Optional
+  Scenario Outline: Optional Validation of the search parameter definitions in the CapabilityStatement
+    And CapabilityStatement contains definition of search parameter "<searchParamValue>" of type "<searchParamType>" for resource "Observation"
+
     Examples:
       | searchParamValue | searchParamType |
       | _tag             | token           |

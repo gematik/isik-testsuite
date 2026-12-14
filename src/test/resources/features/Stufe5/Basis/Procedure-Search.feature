@@ -32,7 +32,10 @@ Feature: Testing search parameters against a resource of type Procedure (@Proced
       | encounter        | reference       |
       | date             | date            |
 
-    @Optional
+  @Optional
+  Scenario Outline: Optional Validation of the search parameter definitions in the CapabilityStatement
+    And CapabilityStatement contains definition of search parameter "<searchParamValue>" of type "<searchParamType>" for resource "Procedure"
+
     Examples:
       | searchParamValue | searchParamType |
       | _tag             | token           |
